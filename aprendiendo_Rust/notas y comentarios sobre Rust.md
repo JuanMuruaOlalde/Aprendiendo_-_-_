@@ -1374,6 +1374,70 @@ Algunos ejemplos en [github - log4rs/examples](https://github.com/estk/log4rs/tr
  
 Una vez configurado e inicializado, se puede utilizar a través de la fachada del crate `log`.
 
+### un ejemplo
+
+```yaml
+refresh_rate: 30 seconds
+appenders:
+  stdout:
+    kind: console
+    encoder:
+        pattern: "[{d(%Y-%m-%d %H:%M:%S)} {h({l}):<5.5} {M}] {m}{n}"
+  rollingfile:
+      kind: rolling_file
+      path: "log/web_server.log"
+      encoder:
+          pattern: "[{d(%Y-%m-%dT%H:%M:%S%.6f)(utc)}Z {h({l}):<5.5} {M}] {m}{n}"
+      policy:
+        kind: compound
+        trigger:
+            kind: size
+            limit: 10 mb
+        roller:
+            kind: fixed_window
+            pattern: "log/web_server-{}-.log"
+            base: 1
+            count: 3
+root:
+  level: warn
+  appenders:
+    - stdout
+loggers:
+  web_server:
+    level: info
+    appenders:
+      - rollingfile
+    additive: false
+
+```
+nota: web_server es el nombre de la aplicación
+```log
+[2026-12-02T10:07:00.231847Z INFO  web_server] El servidor web está escuchando en 127.0.0.1:7878
+[2026-12-02T10:07:00.234377Z WARN  web_server::traductor] No se han podido cargar las traducciones para el idioma en-US : Archivo(Os { code: 2, kind: NotFound, message: "El sistema no puede encontrar el archivo especificado." })
+```
+
+
+
+```rust
+use log::{debug, error, info, trace, warn};
+use log4rs;
+
+    log4rs::init_file("config/log4rs.yaml", Default::default()).unwrap();
+
+
+    info!(
+        "El servidor web está escuchando en {}",
+        format!("{SERVIDOR_DIRECCION_IP}:{SERVIDOR_PUERTO}")
+    );
+
+
+    Err(err) => {
+        warn!(
+            "No se han podido cargar las traducciones para el idioma en-US : {:?}",
+            err
+        );
+```
+
 ## fluent - internacionalización (i18n)
 
 Trabajando con `fluent`, 
