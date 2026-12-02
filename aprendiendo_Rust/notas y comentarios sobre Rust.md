@@ -1091,6 +1091,19 @@ Otras listas de crates:
 [windows-rs - let you call any Windows API](https://github.com/microsoft/windows-rs)
 
 
+## logger
+
+[`log`, a lightweight logging facade](https://crates.io/crates/log)
+
+[Available logging implementations for `log`](https://docs.rs/log/latest/log/#available-logging-implementations)
+
+[`env_logger`](https://crates.io/crates/env_logger), a simple logger that can be configured via environment variables and more.
+
+[`log4rs`](https://crates.io/crates/log4rs), a highly configurable logging framework modeled after Java’s Logback and log4j libraries.
+
+[`fern`](https://crates.io/crates/fern), efficient, configurable logging in Rust.
+
+
 ## i18n y l10n
 
 [Are we i18n Yet? - The state of internazionalization in Rust](https://www.arewewebyet.org/topics/i18n/)
@@ -1099,9 +1112,8 @@ Otras listas de crates:
 
 [fluent - to unleash the entire expressive power of natural language translations](https://crates.io/crates/fluent)
 
-[fluent-bundle](https://crates.io/crates/fluent-bundle)
+[Fluent Syntax Guide](https://projectfluent.org/fluent/guide/#fluent-syntax-guide)
 
-[gettext - safe bindings for gettext](https://crates.io/crates/gettext-rs)
 
 ## GUI
 
@@ -1350,6 +1362,37 @@ Cuatro tipos de documentación técnica:
 [How to Update Rust to the Latest Version](https://www.rustfaq.org/en/how-to-update-rust-to-the-latest-version/)
 
 [How to Keep Rust Dependencies Up to Date](https://www.rustfaq.org/en/how-to-keep-rust-dependencies-up-to-date/)
+
+
+## log4rs
+
+Trabajando con `log4rs`, hay dos maneras de configurarlo:
+1. A través de un archivo externo: [Configuration via a YAML file](https://docs.rs/log4rs/1.4.0/log4rs/#configuration-via-a-yaml-file)
+2. En el propio código: [Programmatically constructing a configuration](https://docs.rs/log4rs/1.4.0/log4rs/#programmatically-constructing-a-configuration)
+
+Algunos ejemplos en [github - log4rs/examples](https://github.com/estk/log4rs/tree/main/examples). Nota: los archivos .yml son para la manera 1. y los archivos .rs son para la manera 2.
+ 
+Una vez configurado e inicializado, se puede utilizar a través de la fachada del crate `log`.
+
+## fluent - internacionalización (i18n)
+
+Trabajando con `fluent`, 
+
+- Las correspondencias clave-patrondetexto se han de recoger en un conjunto de traducciones. En un conjunto de `FluentMessage`s dentro de `FluentBundle<FluentResource>`) para cada idioma que se desee.
+
+- Luego se recuperan con el método `get_message()`. Se combinan con algunos `FluentArg` si es pertinente. Y se convierten a texto con el método [format_pattern](https://docs.rs/fluent/latest/fluent/bundle/struct.FluentBundle.html#method.format_pattern)
+
+clave (&str) -> FluentMessage -> .value (&Pattern)
+
+value + FluentArgs -> texto en el idioma
+
+La sintaxis para esos patrones de texto se puede consultar en [Fluent Syntax Guide](https://projectfluent.org/fluent/guide/#fluent-syntax-guide)
+
+nota: Para hacer que las traducciones estén disponibles en todo el programa, sobre todo si se usan threads. Es necesario usar [la versión concurrente](https://docs.rs/fluent-bundle/latest/fluent_bundle/bundle/struct.FluentBundle.html#concurrency) de FluentBundle.
+
+### algunos documentos
+
+[How to Localize a Rust Application with fluent.rs](https://www.rustfaq.org/en/how-to-localize-a-rust-application-fluent-rs)
 
 ## Concurrencia
 
@@ -1840,6 +1883,15 @@ Para interacciones más directas con el DOM de HTML o con código Javascript, se
 
 [Mesmerizing Pixel Rain Effect with Rust and Yew on the HTML Canvas](https://www.youtube.com/watch?v=NTcvWDQ1mMI)
 
+## Global singleton
+
+Para cuando se necesita tener algún recurso disponible a nivel global desde cualquier parte del código.
+
+[std::sync::LazyLock](https://doc.rust-lang.org/std/sync/struct.LazyLock.html)
+
+nota: El recuso ha de cumplir `Sync`. [Accessing from Multiple Threads](https://doc.rust-lang.org/book/ch16-04-extensible-concurrency-sync-and-send.html#accessing-from-multiple-threads)
+
+aviso: Conviene no abusar de esta técnica. Siempre que sea posible, mejor usar otras técnicas tales como la inyección de dependencias directamente en todos los puntos (funciones) donde se necesiten.
 
 ## Embedded, ideas generales
 
