@@ -78,6 +78,8 @@ As in any other language, it is very difficult to do anything serious without us
 
 ## Hands-on learning
 
+[Rust By Example](https://doc.rust-lang.org/rust-by-example/index.html)
+
 If you want to start practicing without installing anything, you can try Rust online with (https://play.rust-lang.org/). 
 
 If you want to start serious, install `rustup` (https://doc.rust-lang.org/book/ch01-01-installation.html) and use `cargo` (https://doc.rust-lang.org/cargo/getting-started/first-steps.html). If you are using [Visual Studio Code](https://code.visualstudio.com/download) as IDE, you can use it with the [Rust.analyzer extension](https://rust-analyzer.github.io)
@@ -87,8 +89,6 @@ Some resources and tutorials:
 [Working the Rust Lang Book](https://www.youtube.com/playlist?list=PLai5B987bZ9CoVR-QEIN9foz4QCJ0H2Y8) - Let's Get Rusty - YouTube
 
 [Rust by Practice](https://practice.course.rs/)
-
-[Rust By Example](https://doc.rust-lang.org/rust-by-example/index.html)
 
 [Rust Cookbook](https://rust-lang-nursery.github.io/rust-cookbook/intro.html)
 
@@ -132,6 +132,8 @@ A peer-reviewed collection of articles-talks-repos which teach concise, idiomati
 [The **rustdoc** book](https://doc.rust-lang.org/rustdoc/what-is-rustdoc.html)
 
 [The **mdBook** book](https://rust-lang.github.io/mdBook/index.html)
+
+[Rust Project Primer,  how to run a Rust project](https://rustprojectprimer.com/preface.html)
 
 [The Rust Performance Book](https://nnethercote.github.io/perf-book/introduction.html)
 
